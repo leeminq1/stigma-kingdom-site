@@ -1,0 +1,128 @@
+:root {
+  color-scheme: dark;
+  --background: #111715;
+  --surface: #1b2420;
+  --border: #39443a;
+  --text: #f4eee2;
+  --muted: #c6cbc0;
+  --gold: #edc991;
+  font-family: system-ui, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+a { color: var(--gold); text-underline-offset: 0.24em; }
+a:hover { color: #ffe5b9; }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+p, dl, dd { margin: 0; }
+h1, h2 { margin: 0; line-height: 1.2; }
+
+.shell { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
+.site-header, .site-footer { background: #101512; }
+.site-header { border-bottom: 1px solid var(--border); }
+.site-footer { border-top: 1px solid var(--border); }
+
+.header-inner, .footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  flex-wrap: wrap;
+  padding-block: 0.75rem;
+}
+
+.brand, nav a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+.brand { gap: 0.65rem; color: var(--text); font-weight: 750; }
+.brand img { border-radius: 0.55rem; }
+nav { display: flex; gap: 0.25rem clamp(0.75rem, 4vw, 1.75rem); flex-wrap: wrap; }
+nav a, .footer-inner { color: var(--muted); font-size: 0.875rem; }
+nav a:hover { text-decoration: underline; }
+
+.hero {
+  display: grid;
+  align-items: center;
+  min-height: clamp(29rem, 54vw, 37rem);
+  background-color: #18201c;
+  background-image: linear-gradient(90deg, #111715 0%, #111715e0 32%, #1117151a 85%),
+    linear-gradient(0deg, #111715, #11171500 43%), url("forest.webp");
+  background-size: cover;
+  background-position: center, center, center 48%;
+}
+
+.hero-inner { padding-block: 4rem; }
+.eyebrow { color: var(--gold); font-size: 0.875rem; font-weight: 700; }
+.hero .eyebrow { text-transform: uppercase; letter-spacing: 0.22em; }
+.hero h1 { margin: 0.55rem 0 1.2rem; font-size: clamp(3.25rem, 9vw, 6.5rem); letter-spacing: -0.055em; }
+.hero-description { max-width: 25rem; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.2rem); }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 2.75rem;
+  margin-top: 1.8rem;
+  padding: 0.65rem 1rem;
+  border-radius: 0.35rem;
+  background: var(--gold);
+  color: #19160e;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.button:hover { background: #ffe5b9; color: #19160e; }
+.highlights { padding-block: 1.2rem 4rem; }
+.highlights h2 { margin-bottom: 1.25rem; font-size: clamp(1.5rem, 3vw, 2rem); }
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--border);
+}
+
+.features div { padding: clamp(1rem, 3vw, 1.65rem); background: var(--surface); }
+.features dt { margin-bottom: 0.4rem; color: var(--gold); font-weight: 750; }
+.features dd { color: var(--muted); }
+
+.policy { max-width: 49rem; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.policy-header h1 { margin: 0.55rem 0 1rem; font-size: clamp(2.05rem, 6.1vw, 3.4rem); letter-spacing: -0.055em; }
+.metadata { color: var(--muted); font-size: 0.875rem; }
+.package { margin-inline-start: 0.25em; }
+
+.summary {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--gold);
+  background: var(--surface);
+}
+
+.policy section { margin-top: 1.8rem; padding-top: 1.8rem; border-top: 1px solid var(--border); }
+.policy section h2 { margin-bottom: 0.75rem; font-size: 1.25rem; }
+.policy section p, .data-list dd { color: var(--muted); }
+.policy section p + p, .data-list div + div { margin-top: 0.75rem; }
+.data-list dt { font-weight: 700; }
+.email { font-weight: 700; }
+
+@media (max-width: 42rem) {
+  .hero {
+    min-height: 30rem;
+    align-items: end;
+    background-image: linear-gradient(0deg, #111715 2%, #111715c9 52%, #1117151a 100%), url("forest.webp");
+    background-position: center, 62% center;
+  }
+
+  .hero-inner { padding-block: 2.25rem; }
+  .features { grid-template-columns: 1fr; }
+}
